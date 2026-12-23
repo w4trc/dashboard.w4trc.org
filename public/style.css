@@ -98,6 +98,6 @@ footer { padding: 0 20px 12px; color: var(--soft); font-size: 13px; }
   main { padding: 10px; } .top, .bottom { grid-template-columns: minmax(0, 1fr); }
   .stage { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
   #radar .stage { aspect-ratio: 600 / 550; }
-  #video .stage { aspect-ratio: 16 / 9; }
+  #sun .stage { aspect-ratio: 1; }
   .head { flex-wrap: wrap; } .tabs { margin-left: -9px; }
 }

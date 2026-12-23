@@ -22,16 +22,14 @@ window.KARC = {
     ],
   },
 
-  // Club meeting talks on YouTube, newest first. They play muted, one after another.
-  videos: [
-    { id: "19TbfRUvbTM", title: "Introduction to DXing", by: "Seth Conkin, N4XTT" },
-    { id: "ti1an-7ZDto", title: "A Visit to W1AW", by: "Larry Dale, KD4FTN" },
-    { id: "2Qv1Ya6pKxo", title: "Introduction to Contesting", by: "Juan Lopez, AC6ZM" },
-    { id: "eoQx-5Wct9Q", title: "The Dual-Band J-Pole", by: "Ed Fong, WB6IQN" },
-    { id: "ZhplOagrLvw", title: "Wires-X", by: "Todd Malone, KE4CCB" },
-    { id: "-SmDl4u3HLg", title: "Parks on the Air", by: "Rick Curtis, W4BXL" },
-    { id: "uDz9J3FPX4k", title: "I'm Licensed, Now What?", by: "John Williams, KJ4ZFK" },
-  ],
+  sun: {
+    seconds: 30,
+    views: [
+      { name: "Sun now", src: "https://services.swpc.noaa.gov/images/animations/suvi/primary/195/latest.png" },
+      { name: "Sunspots", src: "https://services.swpc.noaa.gov/images/animations/sdo-hmii/latest.jpg" },
+      { name: "Last 3 days", src: "https://services.swpc.noaa.gov/images/swx-overview-large.gif" },
+    ],
+  },
 
   // Sunday net, Eastern time. Skipped dates come from noNetDates in the website's repeater list.
   net: { hour: 20, minute: 30, lengthMinutes: 30 },

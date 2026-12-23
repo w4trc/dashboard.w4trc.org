@@ -131,7 +131,7 @@
       }
       // The changing number makes the browser fetch a fresh copy every five minutes
       const src = SAVED ? SAVED.images[v.src] : `${v.src}?t=${Math.floor(Date.now() / 300000)}${tries ? "-" + tries : ""}`;
-      const img = el("img", { alt: `${v.name} ${id === "radar" ? "radar" : "map"}` });
+      const img = el("img", { alt: `${v.name} ${{ radar: "radar", maps: "map", sun: "picture" }[id]}` });
       img.onload = () => at === i && stage.replaceChildren(frame);
       img.onerror = () => {
         if (at !== i) return;
@@ -153,20 +153,6 @@
   };
   zoom.querySelector("button").onclick = () => zoom.close();
   zoom.onclick = (e) => e.target === zoom && zoom.close();
-
-  /* Club videos */
-  const video = () => {
-    const stage = $("video").querySelector(".stage");
-    if (SAVED) return SAVED.video(stage, el);
-    const ids = C.videos.map((v) => v.id);
-    const q = new URLSearchParams({ autoplay: 1, mute: 1, loop: 1, rel: 0, playsinline: 1, playlist: ids.slice(1).concat(ids[0]).join(",") });
-    stage.replaceChildren(el("iframe", {
-      src: `https://www.youtube-nocookie.com/embed/${ids[0]}?${q}`,
-      title: "Talks from KARC meetings",
-      allow: "autoplay; encrypted-media; fullscreen; picture-in-picture",
-      referrerPolicy: "strict-origin-when-cross-origin",
-    }));
-  };
 
   /* Weather */
   let grid;
@@ -255,7 +241,7 @@
   setInterval(tick, 1000);
   pictures("radar", C.radar);
   pictures("maps", C.maps);
-  video();
+  pictures("sun", C.sun);
   every(15, "weather", "the National Weather Service", weather);
   every(2, "", "", alerts);
   every(60, "bands", "hamqsl.com", bands);
