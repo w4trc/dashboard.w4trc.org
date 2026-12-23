@@ -1,0 +1,17 @@
+// The KARC dashboard: static files in public/, plus a few cached data feeds in worker.js.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "karc-dashboard",
+  // The club's Cloudflare account (Webmaster@w4trc.org)
+  "account_id": "4b724b576c4285b15dfd8aa32fc83af7",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-23",
+  // Lets the Worker fetch other w4trc.org Workers through their public addresses
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}
