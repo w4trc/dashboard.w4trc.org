@@ -5,6 +5,8 @@
   // The club's Cloudflare account (Webmaster@w4trc.org)
   "account_id": "4b724b576c4285b15dfd8aa32fc83af7",
   "main": "worker.js",
+  // Deploying also points this address at the Worker
+  "routes": [{ "pattern": "dashboard.w4trc.org", "custom_domain": true }],
   "compatibility_date": "2026-11-23",
   // Lets the Worker fetch other w4trc.org Workers through their public addresses
   "compatibility_flags": ["global_fetch_strictly_public"],

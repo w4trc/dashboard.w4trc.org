@@ -26,4 +26,4 @@ hamqsl.com asks that its feed be read no more than once an hour and credited. `w
 npx wrangler dev
 ```
 
-Nothing deploys automatically. `npx wrangler deploy` puts it on Cloudflare.
+Nothing deploys automatically. After a change, run `npx wrangler deploy` while signed in to the club's Cloudflare account. It goes live at <https://dashboard.w4trc.org>.
